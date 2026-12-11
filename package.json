@@ -1,0 +1,55 @@
+{
+  "name": "dsh-plugin-agent-brand",
+  "version": "0.1.0",
+  "description": "Replace the DeepSeek Harness sidebar brand with 智能体.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "branding",
+    "智能体"
+  ],
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": "0.2.2-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/brand.test.mjs",
+    "check:compat": "node scripts/check-compat.mjs",
+    "market": "node scripts/market.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/w3286879/deepseek-harness-branding.git"
+  },
+  "homepage": "https://github.com/w3286879/deepseek-harness-branding",
+  "icon": "./icon.svg",
+  "author": "w3286879"
+}

@@ -1,0 +1,31 @@
+name: DSH compatibility
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm test
+      - run: npm run check:compat
+      - run: npm pack --dry-run
+  latest-contract:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Check latest published DSH without widening support
+        run: |
+          version=$(npm view @deepseek-ai/dsh@latest version --registry=https://registry.npmjs.org)
+          npm run check:compat -- "$version"

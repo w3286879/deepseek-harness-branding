@@ -1,0 +1,8 @@
+# The upstream official brand owns both single-occupant slots.
+# Applying this bundle removes its row; removing the bundle restores it.
+- id: ui-brand-official
+  disabled: true
+
+- insert:
+    - id: agent-brand
+      name: dsh-plugin-agent-brand
