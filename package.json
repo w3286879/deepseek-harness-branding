@@ -1,6 +1,6 @@
 {
   "name": "@istrong/dsh-plugin-agent-brand",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Replace the DeepSeek Harness sidebar brand with 智能体.",
   "type": "module",
   "license": "MIT",
@@ -26,7 +26,7 @@
     "LICENSE"
   ],
   "engines": {
-    "dsh": "0.2.2-rc.5"
+    "dsh": "0.2.2-rc.3 || 0.2.2-rc.5"
   },
   "dsh": {
     "bundle": {

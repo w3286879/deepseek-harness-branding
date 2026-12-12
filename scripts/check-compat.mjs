@@ -6,10 +6,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const manifest = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
-const version = process.argv[2] || manifest.engines.dsh;
-const temp = mkdtempSync(join(tmpdir(), "agent-brand-compat-"));
+const versions = process.argv[2] ? [process.argv[2]] : manifest.engines.dsh.split(/\s*\|\|\s*/);
 const npm = process.platform === "win32" ? "npm.cmd" : "npm";
-function unpack(name) {
+function unpack(name, version, temp) {
   const spec = "@deepseek-ai/" + name + "@" + version;
   const output = execFileSync(npm, [
     "pack", spec, "--silent", "--registry=https://registry.npmjs.org",
@@ -20,14 +19,11 @@ function unpack(name) {
   execFileSync("tar", ["-xzf", join(temp, output), "-C", directory]);
   return (...parts) => readFileSync(join(directory, "package", ...parts), "utf8");
 }
-if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(version)) {
-  throw new Error("Use one exact DSH version.");
-}
-try {
-  const sidebar = unpack("dsh-client-ui-sidebar");
-  const brand = unpack("dsh-client-ui-brand-official");
-  const web = unpack("dsh-web-app");
-  const renderer = unpack("dsh-client-ui-renderer");
+function check(version, temp) {
+  const sidebar = unpack("dsh-client-ui-sidebar", version, temp);
+  const brand = unpack("dsh-client-ui-brand-official", version, temp);
+  const web = unpack("dsh-web-app", version, temp);
+  const renderer = unpack("dsh-client-ui-renderer", version, temp);
   for (const key of ["sidebar.brand.mark", "sidebar.brand.name"]) {
     assert.ok(sidebar("src", "client", "index.ts").includes("'" + key + "': { kind: 'single'"), "slot declaration changed: " + key);
     assert.ok(brand("src", "client", "index.ts").includes(key), "official brand slot changed: " + key);
@@ -41,6 +37,16 @@ try {
   assert.match(registry, /register/);
   assert.match(brand("lib", "client.js"), /window\.__ModuleLoader__\.load/);
   console.log("Published DSH " + version + " branding contracts verified.");
-} finally {
-  rmSync(temp, { recursive: true, force: true });
+}
+
+for (const version of versions) {
+  if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(version)) {
+    throw new Error("Use exact DSH versions: " + version);
+  }
+  const temp = mkdtempSync(join(tmpdir(), "agent-brand-compat-"));
+  try {
+    check(version, temp);
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
 }

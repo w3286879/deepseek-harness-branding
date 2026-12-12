@@ -4,7 +4,7 @@
   "description": "轻量级 DSH 界面自定义插件",
   "plugins": [
     {
-      "name": "@dev100/dsh-plugin-agent-brand",
+      "name": "@istrong/dsh-plugin-agent-brand",
       "title": "智能体品牌",
       "description": "将侧栏左上角标识替换为「智能体」。",
       "icon": "./icon.svg",
@@ -22,11 +22,11 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1797045884,
+          "publishTimestamp": 1797046830,
           "source": {
             "type": "git",
             "url": "https://github.com/w3286879/deepseek-harness-branding.git",
-            "commit": "e9ad4985e44c3c37748bafb97820e432d276ca7f"
+            "commit": "8ed18d0ec407ed46ae3f1b861152dbfdcac05076"
           },
           "engines": {
             "dsh": "0.2.2-rc.5"
