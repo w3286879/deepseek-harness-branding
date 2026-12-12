@@ -1,6 +1,6 @@
 // Native DSH browser module. Keep all version-sensitive integration in this file.
 window.__ModuleLoader__.load({
-  id: "@dev100/dsh-plugin-agent-brand",
+  id: "@istrong/dsh-plugin-agent-brand",
   factory(require) {
     const { createElement } = require("react");
     const MARK = "sidebar.brand.mark";
