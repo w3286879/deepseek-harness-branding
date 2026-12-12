@@ -13,7 +13,7 @@ function load() {
     window: {
       __ModuleLoader__: {
         load({ id, factory }) {
-          assert.equal(id, "dsh-plugin-agent-brand");
+          assert.equal(id, "@dev100/dsh-plugin-agent-brand");
           client = factory((module) => {
             assert.equal(module, "react");
             return { createElement: (tag, props, text) => ({ tag, props, text }) };

@@ -1,5 +1,5 @@
 {
-  "name": "dsh-plugin-agent-brand",
+  "name": "@dev100/dsh-plugin-agent-brand",
   "version": "0.1.0",
   "description": "Replace the DeepSeek Harness sidebar brand with 智能体.",
   "type": "module",
