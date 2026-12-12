@@ -21,15 +21,15 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
-          "publishTimestamp": 1797046830,
+          "version": "0.1.1",
+          "publishTimestamp": 1797048000,
           "source": {
             "type": "git",
             "url": "https://github.com/w3286879/deepseek-harness-branding.git",
-            "commit": "8ed18d0ec407ed46ae3f1b861152dbfdcac05076"
+            "commit": "da8fd7db83832cc39d8f1beeb3ab9e9d3f6156c0"
           },
           "engines": {
-            "dsh": "0.2.2-rc.5"
+            "dsh": "0.2.2-rc.3 || 0.2.2-rc.5"
           }
         }
       ]
